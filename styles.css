@@ -1,0 +1,271 @@
+/* ============================================
+   YEARBOOK 2026 — styles.css
+   HTML + CSS only. No JavaScript.
+   ============================================ */
+
+/* ---------- Base ---------- */
+:root {
+  --navy: #1f2a44;
+  --navy-light: #2c3a5c;
+  --gold: #c9a24b;
+  --cream: #f7f3ec;
+  --paper: #ffffff;
+  --ink: #2b2b2b;
+  --muted: #7a7a7a;
+  --frame-border: #d8d2c6;
+  --frame-bg: #efe9dd;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  background-color: var(--cream);
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background-color: var(--navy);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.logo {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+  color: var(--paper);
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: var(--gold);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: var(--paper);
+  text-decoration: none;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus {
+  color: var(--gold);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background-color: var(--navy);
+  color: var(--paper);
+  text-align: center;
+  padding: 4.5rem 0 5rem;
+  border-bottom: 6px solid var(--gold);
+}
+
+.hero-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 0.85rem;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: normal;
+  margin-bottom: 0.75rem;
+}
+
+.hero-subtitle {
+  color: #cfd4df;
+  margin-bottom: 2.5rem;
+}
+
+/* The empty cover frame — replace with an <img> when ready */
+.cover-photo {
+  width: min(680px, 100%);
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  background-color: var(--navy-light);
+  border: 2px dashed rgba(201, 162, 75, 0.6);
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding: 4.5rem 0;
+}
+
+.section-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  text-align: center;
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background-color: var(--gold);
+  margin: 0.75rem auto 0;
+}
+
+.section-intro {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 2.75rem;
+}
+
+/* ---------- Photo frames (blank placeholders) ---------- */
+/* Empty box shown until you add a real photo.
+   When you swap in an <img>, keep the class "photo-frame"
+   so the same size and border apply. */
+.photo-frame {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background-color: var(--frame-bg);
+  border: 2px dashed var(--frame-border);
+  object-fit: cover; /* applies once an <img> replaces the div */
+}
+
+/* ---------- Student grid ---------- */
+.student-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+.student-card {
+  background-color: var(--paper);
+  border: 1px solid var(--frame-border);
+  padding: 1rem 1rem 1.25rem;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.student-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(31, 42, 68, 0.12);
+}
+
+.student-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  color: var(--navy);
+  margin-top: 1rem;
+}
+
+.student-quote {
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-style: italic;
+  margin-top: 0.25rem;
+}
+
+/* ---------- Group headings (Male / Female) ---------- */
+.group-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.4rem;
+  color: var(--navy);
+  margin: 3rem 0 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--gold);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.group-title:first-of-type {
+  margin-top: 0;
+}
+
+.group-title span {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 0.9rem;
+  color: var(--muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background-color: var(--navy);
+  color: #cfd4df;
+  text-align: center;
+  padding: 2.5rem 0;
+  border-top: 6px solid var(--gold);
+}
+
+.footer-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.4rem;
+  color: var(--paper);
+  margin-bottom: 0.25rem;
+}
+
+.footer-note {
+  font-size: 0.85rem;
+  color: var(--gold);
+  margin-top: 0.5rem;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+  .header-inner {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .student-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1.25rem;
+  }
+}
